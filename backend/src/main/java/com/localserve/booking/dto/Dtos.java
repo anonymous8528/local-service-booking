@@ -22,7 +22,7 @@ public class Dtos {
             Category category,
             String city,
             Double hourlyRate,
-            String bio) {}
+            @Size(max = 500) String bio) {}
 
     public record LoginRequest(@NotBlank String email, @NotBlank String password) {}
 

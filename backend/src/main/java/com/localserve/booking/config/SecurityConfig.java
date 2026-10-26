@@ -41,10 +41,10 @@ public class SecurityConfig {
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/providers/**").permitAll()
-                .requestMatchers("/api/dashboard/**").hasRole("PROVIDER")
-                .requestMatchers("/api/bookings/**").hasRole("CUSTOMER")
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/providers", "/api/providers/**").permitAll()
+                .requestMatchers("/api/dashboard", "/api/dashboard/**").hasRole("PROVIDER")
+                .requestMatchers("/api/bookings", "/api/bookings/**").hasRole("CUSTOMER")
+                .requestMatchers("/api/admin", "/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

@@ -12,9 +12,33 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Handle 401 responses: if unauthorized and token is present, clear stale session.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+    }
+    return Promise.reject(error);
+  }
+);
+
 // Turn any error into a simple message we can show on screen.
 export function errorMessage(err) {
-  return err?.response?.data?.message || "Could not reach the server. Please try again.";
+  if (err?.response?.data?.message) {
+    return err.response.data.message;
+  }
+  if (err?.response?.status === 401) {
+    return "Session expired. Please log in again.";
+  }
+  if (err?.response?.status === 403) {
+    return "You do not have permission to perform this action.";
+  }
+  if (err?.response?.status >= 500) {
+    return "A server error occurred. Please try again shortly.";
+  }
+  return "Could not reach the server. Please check your connection and try again.";
 }
 
 export default api;

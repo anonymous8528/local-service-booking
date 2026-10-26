@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api, { errorMessage } from "../api.js";
-import { dateLabel, timeLabel } from "../dates.js";
+import { dateLabel, timeLabel, dateKey } from "../dates.js";
 
 export default function Dashboard() {
   const [slots, setSlots] = useState([]);
@@ -40,7 +40,7 @@ export default function Dashboard() {
     }
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dateKey(new Date());
 
   return (
     <>

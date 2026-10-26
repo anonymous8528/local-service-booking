@@ -42,9 +42,15 @@ public class BookingService {
     @Transactional
     public BookingDto book(String customerEmail, BookingRequest req) {
         User customer = userByEmail(customerEmail);
+        if (customer.getRole() != Role.CUSTOMER) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Only customer accounts can book slots");
+        }
         AvailabilitySlot slot = slots.findByIdForUpdate(req.slotId())
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Slot not found"));
 
+        if (slot.getProvider().getId().equals(customer.getId())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "You cannot book your own slot");
+        }
         if (slot.isBooked()) {
             throw new ApiException(HttpStatus.CONFLICT, "Sorry, someone just booked this slot. Please pick another time.");
         }
@@ -78,6 +84,9 @@ public class BookingService {
 
         // Lock the slot again so cancel and book cannot interleave.
         AvailabilitySlot slot = slots.findByIdForUpdate(booking.getSlot().getId()).orElseThrow();
+        if (slot.getStartTime().isBefore(LocalDateTime.now())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Cannot cancel a booking that has already started or passed");
+        }
         slot.setBooked(false);
         booking.setStatus(BookingStatus.CANCELLED);
 

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import api, { errorMessage } from "../api.js";
 import { useAuth } from "../AuthContext.jsx";
 import { dateKey, nextDays, timeLabel, dateLabel } from "../dates.js";
+import { labelOf } from "../categories.js";
 
 export default function ProviderDetail() {
   const { id } = useParams();
@@ -72,7 +73,7 @@ export default function ProviderDetail() {
       <Link to="/providers" className="back">Back to all providers</Link>
       <h1>{provider.name}</h1>
       <p className="muted">
-        {provider.category.charAt(0) + provider.category.slice(1).toLowerCase()}
+        {labelOf(provider.category)}
         {provider.city ? ` · ${provider.city}` : ""}
         {provider.hourlyRate ? ` · ₹${provider.hourlyRate}/hour` : ""}
       </p>

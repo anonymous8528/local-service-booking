@@ -6,6 +6,7 @@ import com.localserve.booking.exception.ApiException;
 import com.localserve.booking.model.AvailabilitySlot;
 import com.localserve.booking.model.Role;
 import com.localserve.booking.model.User;
+import com.localserve.booking.repository.BookingRepository;
 import com.localserve.booking.repository.SlotRepository;
 import com.localserve.booking.repository.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -19,10 +20,12 @@ import java.util.List;
 public class SlotService {
     private final SlotRepository slots;
     private final UserRepository users;
+    private final BookingRepository bookings;
 
-    public SlotService(SlotRepository slots, UserRepository users) {
+    public SlotService(SlotRepository slots, UserRepository users, BookingRepository bookings) {
         this.slots = slots;
         this.users = users;
+        this.bookings = bookings;
     }
 
     // Public: free, future slots of one provider (what customers see)
@@ -63,6 +66,9 @@ public class SlotService {
         }
         if (slot.isBooked()) {
             throw new ApiException(HttpStatus.CONFLICT, "A customer has booked this slot");
+        }
+        if (bookings.existsBySlotId(slotId)) {
+            throw new ApiException(HttpStatus.CONFLICT, "Cannot remove a slot that has booking history");
         }
         slots.delete(slot);
     }

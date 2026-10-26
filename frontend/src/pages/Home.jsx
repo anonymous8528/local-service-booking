@@ -9,8 +9,8 @@ const SERVICES = [
   { key: "CARPENTER", name: "Carpentry", note: "Custom woodwork", tone: "orange", icon: <><path d="M14 6l4 4-8 8-4-4z" /><path d="M13 7l3-3 4 4-3 3" /></> },
   { key: "BEAUTY", name: "Beauty and Wellness", note: "Relax and rejuvenate", tone: "pink", icon: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /> },
   { key: "TUTOR", name: "Tutoring", note: "Learn with experts", tone: "violet", icon: <><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z" /><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" /></> },
-  { key: "PET", name: "Pet Care", note: "For your furry friends", tone: "teal", icon: <><circle cx="7" cy="10" r="1.6" /><circle cx="11" cy="6.5" r="1.6" /><circle cx="15.5" cy="7" r="1.6" /><circle cx="18" cy="11" r="1.6" /><path d="M8 17c0-3 3-5 5-5s5 2 5 5c0 2-2 2.5-5 2.5S8 19 8 17z" /></> },
-  { key: "PAINT", name: "Painting", note: "Fresh look for home", tone: "orange", icon: <><rect x="5" y="4" width="13" height="5" rx="1" /><path d="M18 6.5h2v5h-8v3" /><rect x="11" y="14.5" width="2.5" height="6" rx="1" /></> },
+  { key: "PET_CARE", name: "Pet Care", note: "For your furry friends", tone: "teal", icon: <><circle cx="7" cy="10" r="1.6" /><circle cx="11" cy="6.5" r="1.6" /><circle cx="15.5" cy="7" r="1.6" /><circle cx="18" cy="11" r="1.6" /><path d="M8 17c0-3 3-5 5-5s5 2 5 5c0 2-2 2.5-5 2.5S8 19 8 17z" /></> },
+  { key: "PAINTING", name: "Painting", note: "Fresh look for home", tone: "orange", icon: <><rect x="5" y="4" width="13" height="5" rx="1" /><path d="M18 6.5h2v5h-8v3" /><rect x="11" y="14.5" width="2.5" height="6" rx="1" /></> },
 ];
 
 

@@ -8,12 +8,28 @@ const initials = (name) =>
 
 export default function Providers() {
   // The home page search sends ?category=PLUMBER&q=lucknow, so we start from the URL.
-  const [params] = useSearchParams();
+  const [params, setSearchParams] = useSearchParams();
   const [category, setCategory] = useState(params.get("category") || "");
   const [query, setQuery] = useState(params.get("q") || "");
   const [providers, setProviders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    setCategory(params.get("category") || "");
+    setQuery(params.get("q") || "");
+  }, [params]);
+
+  function handleCategoryChange(newCat) {
+    setCategory(newCat);
+    const nextParams = new URLSearchParams(params);
+    if (newCat) {
+      nextParams.set("category", newCat);
+    } else {
+      nextParams.delete("category");
+    }
+    setSearchParams(nextParams);
+  }
 
   useEffect(() => {
     setLoading(true);
@@ -29,7 +45,7 @@ export default function Providers() {
     const q = query.trim().toLowerCase();
     if (!q) return providers;
     return providers.filter((p) =>
-      [p.name, p.city, p.bio, p.category].some((v) => v && v.toLowerCase().includes(q))
+      [p.name, p.city, p.bio, p.category, labelOf(p.category)].some((v) => v && v.toLowerCase().includes(q))
     );
   }, [providers, query]);
 
@@ -55,9 +71,9 @@ export default function Providers() {
       </div>
 
       <div className="ls-chips" role="group" aria-label="Filter by category">
-        <button className={`ls-chip ${category === "" ? "on" : ""}`} onClick={() => setCategory("")}>All</button>
+        <button className={`ls-chip ${category === "" ? "on" : ""}`} onClick={() => handleCategoryChange("")}>All</button>
         {CATEGORIES.map((c) => (
-          <button key={c.key} className={`ls-chip ${category === c.key ? "on" : ""}`} onClick={() => setCategory(c.key)}>
+          <button key={c.key} className={`ls-chip ${category === c.key ? "on" : ""}`} onClick={() => handleCategoryChange(c.key)}>
             {c.label}
           </button>
         ))}

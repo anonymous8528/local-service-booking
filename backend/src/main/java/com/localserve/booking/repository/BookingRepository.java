@@ -11,4 +11,5 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findBySlot_Provider_IdOrderByCreatedAtDesc(Long providerId);
     List<Booking> findAllByOrderByCreatedAtDesc();
     long countByStatus(BookingStatus status);
+    boolean existsBySlotId(Long slotId);
 }

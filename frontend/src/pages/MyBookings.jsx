@@ -37,7 +37,9 @@ export default function MyBookings() {
             </div>
             <div className="row-end">
               <span className={`tag ${b.status === "CANCELLED" ? "off" : ""}`}>{b.status === "BOOKED" ? "Booked" : "Cancelled"}</span>
-              {b.status === "BOOKED" && <button className="btn ghost" onClick={() => cancel(b.id)}>Cancel</button>}
+              {b.status === "BOOKED" && new Date(b.startTime) > new Date() && (
+                <button className="btn ghost" onClick={() => cancel(b.id)}>Cancel</button>
+              )}
             </div>
           </div>
         ))}
