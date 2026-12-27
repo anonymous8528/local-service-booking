@@ -1,3 +1,4 @@
+
 # LocalServe: Local Service Booking Platform
 
 A full-stack web app where customers book local service providers (electricians, plumbers, tutors, carpenters, cleaners) by time slot. Providers manage their own availability, and admins get an overview of the platform.
@@ -7,7 +8,7 @@ A full-stack web app where customers book local service providers (electricians,
 <img width="1905" height="951" alt="image" src="https://github.com/user-attachments/assets/105e07fe-757d-4600-b3d0-ab25fe4ce03c" />
 <img width="1919" height="944" alt="image" src="https://github.com/user-attachments/assets/eb3f491a-b5e2-4815-bcb3-8d18e8c36373" />
 <img width="1900" height="934" alt="image" src="https://github.com/user-attachments/assets/72fcdcd6-dcc0-4eef-8bce-9e5310a38b9e" />
-<img width="1900" height="934" alt="image" src=""C:\Users\Anuj\Downloads\anonymous8528-local-service-booking-diagram.png"/>
+<img width="5140" height="5620" alt="anonymous8528-local-service-booking-diagram" src="https://github.com/user-attachments/assets/861764b6-e62c-49f4-896e-87f5423fd918" />
 
 
 
